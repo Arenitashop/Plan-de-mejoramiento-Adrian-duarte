@@ -37,7 +37,7 @@ p {
 <script>
 const id = new URLSearchParams(window.location.search).get("id");
 
-fetch(`http://127.0.0.1:8000/api/movies/${id}`)
+fetch(`https://plan-de-mejoramiento-adrian-duarte-production.up.railway.app/api/movies/${id}`)
 .then(res => {
     if (!res.ok) throw new Error("No encontrado");
     return res.json();
