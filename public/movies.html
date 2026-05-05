@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Detalle película</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+img {
+    width: 300px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="movie"></div>
+
+<script>
+const id = new URLSearchParams(window.location.search).get("id");
+
+if (!id) {
+    document.body.innerHTML = "<h2>No se recibió ID</h2>";
+}
+
+fetch("http://127.0.0.1:8000/api/movies/" + id)
+.then(res => {
+    if (!res.ok) throw new Error("No encontrado");
+    return res.json();
+})
+.then(movie => {
+
+    document.getElementById("movie").innerHTML = `
+        <div class="container">
+            <img src="${movie.poster}">
+            <div>
+                <h2>${movie.title}</h2>
+                <p>${movie.overview}</p>
+                <p>⭐ ${movie.rating}</p>
+            </div>
+        </div>
+    `;
+})
+.catch(err => {
+    document.body.innerHTML = "<h2>Error: película no encontrada</h2>";
+});
+</script>
+
+</body>
+</html>
